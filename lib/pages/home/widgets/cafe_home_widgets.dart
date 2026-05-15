@@ -83,7 +83,7 @@ class _Brand extends StatelessWidget {
         ),
         SizedBox(width: 10),
         Text(
-          'Cafe Puro',
+          'Sistema Biocentrico',
           style: TextStyle(
             color: Color(0xff1f2a24),
             fontWeight: FontWeight.w900,
@@ -196,10 +196,10 @@ class _HeroCopy extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const _Eyebrow('Trazabilidad para cafe limpio'),
+        const _Eyebrow('Reingenieria tecnologica cafetalera'),
         const SizedBox(height: 16),
         Text(
-          'Demuestra que tu cafe es puro desde la finca hasta el comprador.',
+          'Trazabilidad circular para que el cafe le rinda cuentas a la vida.',
           style: TextStyle(
             fontSize: compact ? 42 : 68,
             height: .98,
@@ -209,7 +209,7 @@ class _HeroCopy extends StatelessWidget {
         ),
         const SizedBox(height: 22),
         const Text(
-          'Una pagina de verificacion para productores, beneficios y compradores: origen, lote, analisis de residuos, ruta de transporte, biomasa reintegrada y certificado digital en un solo recorrido.',
+          'Una plataforma informativa para monitorear pulpa, cascara y aguas mieles desde el beneficio hasta su disposicion final, evitando que la biomasa se pierda como desecho invisible.',
           style: TextStyle(
             color: Color(0xff4e5d53),
             fontSize: 18,
@@ -224,7 +224,7 @@ class _HeroCopy extends StatelessWidget {
             FilledButton.icon(
               onPressed: () {},
               icon: const Icon(Icons.verified_outlined),
-              label: const Text('Ver ejemplo de lote'),
+              label: const Text('Ver flujo circular'),
               style: FilledButton.styleFrom(
                 backgroundColor: const Color(0xff163d2c),
                 foregroundColor: Colors.white,
@@ -240,7 +240,7 @@ class _HeroCopy extends StatelessWidget {
             OutlinedButton.icon(
               onPressed: () {},
               icon: const Icon(Icons.map_outlined),
-              label: const Text('Explorar mapa'),
+              label: const Text('Explorar trazabilidad'),
               style: OutlinedButton.styleFrom(
                 foregroundColor: const Color(0xff163d2c),
                 padding: const EdgeInsets.symmetric(
@@ -268,31 +268,31 @@ class _IntroSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const _Eyebrow('La idea'),
+          const _Eyebrow('Diagnostico'),
           const SizedBox(height: 12),
           const _SectionTitle(
-            'No basta decir que el cafe es puro. Hay que poder mostrarlo.',
+            'La falla no esta solo en el residuo: esta en perderle el rastro.',
           ),
           const SizedBox(height: 26),
           _ResponsiveColumns(
             children: const [
               _InfoBlock(
                 icon: Icons.science_outlined,
-                title: 'Pruebas claras',
+                title: 'Ceguera de datos',
                 text:
-                    'Cada lote puede incluir analisis de laboratorio, humedad, calidad y ausencia de residuos criticos.',
+                    'El grano se registra para exportacion, pero miles de toneladas de biomasa quedan fuera del radar operativo.',
               ),
               _InfoBlock(
                 icon: Icons.route_outlined,
-                title: 'Ruta visible',
+                title: 'Guion unilineal',
                 text:
-                    'El comprador ve donde nacio el cafe, que beneficio lo proceso y como se cerro el ciclo de residuos.',
+                    'La tecnologia tradicional separa el grano valioso y asume que su responsabilidad termina al descartar el resto.',
               ),
               _InfoBlock(
                 icon: Icons.eco_outlined,
-                title: 'Impacto real',
+                title: 'Limites planetarios',
                 text:
-                    'La pulpa y aguas mieles no desaparecen del sistema: se verifican como abono, compostaje o tratamiento.',
+                    'La pulpa y las aguas mieles concentran nitrogeno, fosforo y acidez que pueden saturar suelo y fuentes hidricas.',
               ),
             ],
           ),
@@ -310,35 +310,37 @@ class _HowItWorksSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const _Eyebrow('Como funciona'),
+          const _Eyebrow('Propuesta'),
           const SizedBox(height: 12),
-          const _SectionTitle('Un recorrido simple, verificable y entendible.'),
+          const _SectionTitle(
+            'Una tecnologia limpia y apropiada para cerrar el ciclo.',
+          ),
           const SizedBox(height: 28),
           _ResponsiveColumns(
             children: const [
               _StepBlock(
                 number: '01',
-                title: 'Registrar',
+                title: 'Registrar biomasa',
                 text:
-                    'El beneficio registra el lote procesado y el sistema calcula la biomasa generada.',
+                    'Por cada quintal de cafe oro, el sistema estima pulpa, cascara y aguas mieles generadas.',
               ),
               _StepBlock(
                 number: '02',
-                title: 'Analizar',
+                title: 'Monitorear riesgo',
                 text:
-                    'Se adjuntan resultados de pureza, residuos, humedad y parametros ambientales.',
+                    'Se vigilan puntos criticos como acidez, DBO, acumulacion y cercania a quebradas.',
               ),
               _StepBlock(
                 number: '03',
-                title: 'Rastrear',
+                title: 'Conectar actores',
                 text:
-                    'El mapa conecta finca, beneficio, ruta, receptor de biomasa y estado del lote.',
+                    'Beneficios y productores locales se coordinan para transformar el residuo en abono organico.',
               ),
               _StepBlock(
                 number: '04',
-                title: 'Certificar',
+                title: 'Certificar impacto cero',
                 text:
-                    'Cuando el ciclo se cierra, se genera un sello compartible para exportacion o venta local.',
+                    'Cuando el destino final se valida, el lote obtiene evidencia digital para auditoria y mercado.',
               ),
             ],
           ),
@@ -379,10 +381,10 @@ class _MapSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const _Eyebrow('Mapa de transparencia', light: true),
+          const _Eyebrow('Espejo de la realidad fisica', light: true),
           const SizedBox(height: 12),
           const _SectionTitle(
-            'Haz click en un punto y entiende que esta pasando con el lote.',
+            'Haz click en un punto y sigue el rastro de la materia.',
             light: true,
           ),
           const SizedBox(height: 26),
@@ -761,7 +763,7 @@ class _MapDetails extends StatelessWidget {
             onChanged: onRoutesChanged,
           ),
           _LayerToggle(
-            label: 'Analisis y laboratorio',
+            label: 'Riesgo hidrico y DBO',
             value: showLabs,
             onChanged: onLabsChanged,
           ),
@@ -810,26 +812,31 @@ class _VerificationSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const _Eyebrow('Verificacion'),
+          const _Eyebrow('Auditoria ambiental'),
           const SizedBox(height: 12),
-          const _SectionTitle('El sello no es decoracion: muestra evidencia.'),
+          const _SectionTitle(
+            'Lo que antes era invisible ahora se puede medir.',
+          ),
           const SizedBox(height: 24),
           _ResponsiveColumns(
             children: const [
               _EvidenceCard(
-                title: 'Cafe 100% puro',
-                value: '99.4%',
-                text: 'Indicador visible para compradores y exportadores.',
+                title: 'Biomasa por quintal',
+                value: '200 kg',
+                text:
+                    'Estimacion del residuo solido que debe rastrearse despues del beneficio humedo.',
               ),
               _EvidenceCard(
-                title: 'Residuos criticos',
-                value: '0',
-                text: 'Resultado de analisis asociado al lote.',
+                title: 'Agua impactada',
+                value: '1k-1.5k L',
+                text:
+                    'Rango de aguas mieles que el sistema debe monitorear por cada quintal procesado.',
               ),
               _EvidenceCard(
-                title: 'Ciclo cerrado',
-                value: '86%',
-                text: 'Biomasa confirmada como compostaje o abono.',
+                title: 'Valor recuperable',
+                value: 'abono',
+                text:
+                    'La biomasa deja de ser basura y se convierte en fertilidad local trazable.',
               ),
             ],
           ),
@@ -847,31 +854,31 @@ class _ImpactSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const _Eyebrow('Impacto'),
+          const _Eyebrow('Lente biocentrico'),
           const SizedBox(height: 12),
           const _SectionTitle(
-            'Una historia de cafe que tambien protege suelo y agua.',
+            'La meta no es producir mas rapido, sino regenerar mejor.',
           ),
           const SizedBox(height: 22),
           _ResponsiveColumns(
             children: const [
               _InfoBlock(
                 icon: Icons.water_drop_outlined,
-                title: 'Agua protegida',
+                title: 'Daño vital evitado',
                 text:
-                    'Alertas tempranas para evitar que aguas mieles y pulpa terminen en quebradas.',
+                    'El control del rastro evita vertidos en rios y reduce procesos de degradacion ignorados.',
               ),
               _InfoBlock(
                 icon: Icons.compost_outlined,
-                title: 'Biomasa util',
+                title: 'Interdependencia',
                 text:
-                    'La plataforma conecta excedentes con productores que necesitan fertilidad.',
+                    'La eficiencia del beneficio depende de suelos sanos, agua limpia y cooperacion local.',
               ),
               _InfoBlock(
                 icon: Icons.qr_code_2_outlined,
-                title: 'QR para compradores',
+                title: 'Regeneracion',
                 text:
-                    'Cada empaque puede llevar una pagina publica con origen, prueba y certificado.',
+                    'La logistica inversa permite que la cascara regrese al suelo de forma distribuida y controlada.',
               ),
             ],
           ),
@@ -907,7 +914,7 @@ class _ContactSection extends StatelessWidget {
                     _Eyebrow('Contacto', light: true),
                     SizedBox(height: 12),
                     Text(
-                      'Quieres verificar tus lotes de cafe?',
+                      'Quieres pilotear el sistema biocentrico?',
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 34,
@@ -916,7 +923,7 @@ class _ContactSection extends StatelessWidget {
                     ),
                     SizedBox(height: 10),
                     Text(
-                      'Hablemos para registrar beneficios, productores y certificados piloto.',
+                      'Hablemos para registrar beneficios, productores, rutas de biomasa y certificados de impacto cero.',
                       style: TextStyle(
                         color: Color(0xffcbd8ce),
                         fontSize: 16,
@@ -942,7 +949,7 @@ class _ContactSection extends StatelessWidget {
                     ),
                     _ContactLine(
                       icon: Icons.mail_outline,
-                      label: 'contacto@cafepuro.com',
+                      label: 'contacto@sistemabiocentrico.com',
                     ),
                     _ContactLine(
                       icon: Icons.location_on_outlined,
@@ -1295,25 +1302,25 @@ class MapPoint {
 const mapPoints = [
   MapPoint(
     type: 'Origen',
-    title: 'Finca El Cipres',
+    title: 'Zona cafetalera norte',
     description:
-        'Punto de cosecha registrado con productor, altitud, variedad y fecha de corte.',
+        'El ciclo inicia en comunidades productoras donde suelo, agua y cosecha dependen entre si.',
     position: Offset(.2, .62),
     icon: Icons.agriculture_outlined,
   ),
   MapPoint(
-    type: 'Proceso',
-    title: 'Beneficio La Dalia',
+    type: 'Falla de origen',
+    title: 'Beneficio humedo',
     description:
-        'Aqui se procesa el cafe, se declara el lote y se calcula la biomasa generada.',
+        'Aqui el sistema convencional registra el grano, pero suele perder de vista pulpa, cascara y aguas mieles.',
     position: Offset(.43, .36),
     icon: Icons.factory_outlined,
   ),
   MapPoint(
-    type: 'Analisis',
-    title: 'Laboratorio de pureza',
+    type: 'Monitoreo',
+    title: 'Punto de riesgo hidrico',
     description:
-        'Resultados de residuos, humedad y calidad se enlazan al certificado publico.',
+        'La plataforma alerta cuando la carga organica y la acidez pueden amenazar quebradas o suelos.',
     position: Offset(.62, .48),
     icon: Icons.science_outlined,
   ),
@@ -1321,7 +1328,7 @@ const mapPoints = [
     type: 'Cierre ambiental',
     title: 'Parcela regenerativa',
     description:
-        'El productor confirma que la pulpa se recibio y se uso como abono organico.',
+        'La biomasa se confirma como abono organico, cerrando el ciclo y generando evidencia de impacto cero.',
     position: Offset(.78, .7),
     icon: Icons.eco_outlined,
   ),

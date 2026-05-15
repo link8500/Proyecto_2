@@ -11,7 +11,7 @@ class CafePuroApp extends StatelessWidget {
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Cafe Puro Verificado',
+      title: 'Sistema Biocentrico Cafetalero',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
           seedColor: seed,

@@ -8,14 +8,14 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(1200, 900));
     await tester.pumpWidget(const CafePuroApp());
 
-    expect(find.text('Cafe Puro'), findsWidgets);
+    expect(find.text('Sistema Biocentrico'), findsWidgets);
     expect(
       find.text(
-        'Demuestra que tu cafe es puro desde la finca hasta el comprador.',
+        'Trazabilidad circular para que el cafe le rinda cuentas a la vida.',
       ),
       findsOneWidget,
     );
-    expect(find.text('Ver ejemplo de lote'), findsOneWidget);
+    expect(find.text('Ver flujo circular'), findsOneWidget);
   });
 
   testWidgets('shows map and contact sections', (WidgetTester tester) async {
@@ -25,7 +25,10 @@ void main() {
     await tester.drag(find.byType(CustomScrollView), const Offset(0, -1800));
     await tester.pumpAndSettle();
 
-    expect(find.text('Quieres verificar tus lotes de cafe?'), findsOneWidget);
-    expect(find.text('contacto@cafepuro.com'), findsOneWidget);
+    expect(
+      find.text('Quieres pilotear el sistema biocentrico?'),
+      findsOneWidget,
+    );
+    expect(find.text('contacto@sistemabiocentrico.com'), findsOneWidget);
   });
 }
