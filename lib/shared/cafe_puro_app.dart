@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../pages/home/view/cafe_home_page.dart';
+import '../pages/home/views/home.dart';
 
 class CafePuroApp extends StatelessWidget {
   const CafePuroApp({super.key});

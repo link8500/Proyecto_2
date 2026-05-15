@@ -1,69 +1,72 @@
 import 'package:flutter/material.dart';
 
-class CafeHomePage extends StatefulWidget {
-  const CafeHomePage({super.key});
+class HomeLandingContent extends StatelessWidget {
+  const HomeLandingContent({
+    super.key,
+    required this.selectedPoint,
+    required this.onPointSelected,
+    required this.showRoutes,
+    required this.showLabs,
+    required this.showImpact,
+    required this.onRoutesChanged,
+    required this.onLabsChanged,
+    required this.onImpactChanged,
+  });
 
-  @override
-  State<CafeHomePage> createState() => _CafeHomePageState();
-}
-
-class _CafeHomePageState extends State<CafeHomePage> {
-  int selectedPoint = 0;
-  bool showRoutes = true;
-  bool showLabs = true;
-  bool showImpact = true;
+  final int selectedPoint;
+  final ValueChanged<int> onPointSelected;
+  final bool showRoutes;
+  final bool showLabs;
+  final bool showImpact;
+  final ValueChanged<bool> onRoutesChanged;
+  final ValueChanged<bool> onLabsChanged;
+  final ValueChanged<bool> onImpactChanged;
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: CustomScrollView(
-        slivers: [
-          SliverAppBar(
-            pinned: true,
-            backgroundColor: const Color(0xfffffbf2),
-            surfaceTintColor: const Color(0xfffffbf2),
-            title: const _Brand(),
-            actions: [
-              _NavLink(label: 'Proceso', onTap: () {}),
-              _NavLink(label: 'Mapa', onTap: () {}),
-              _NavLink(label: 'Impacto', onTap: () {}),
-              const SizedBox(width: 10),
+    return CustomScrollView(
+      slivers: [
+        SliverAppBar(
+          pinned: true,
+          backgroundColor: const Color(0xfffffbf2),
+          surfaceTintColor: const Color(0xfffffbf2),
+          title: const _Brand(),
+          actions: [
+            _NavLink(label: 'Proceso', onTap: () {}),
+            _NavLink(label: 'Mapa', onTap: () {}),
+            _NavLink(label: 'Impacto', onTap: () {}),
+            const SizedBox(width: 10),
+          ],
+        ),
+        SliverToBoxAdapter(
+          child: Column(
+            children: [
+              _HeroSection(
+                selectedPoint: selectedPoint,
+                onPointSelected: onPointSelected,
+                showRoutes: showRoutes,
+                showLabs: showLabs,
+                showImpact: showImpact,
+              ),
+              _IntroSection(),
+              _HowItWorksSection(),
+              _MapSection(
+                selectedPoint: selectedPoint,
+                onPointSelected: onPointSelected,
+                showRoutes: showRoutes,
+                showLabs: showLabs,
+                showImpact: showImpact,
+                onRoutesChanged: onRoutesChanged,
+                onLabsChanged: onLabsChanged,
+                onImpactChanged: onImpactChanged,
+              ),
+              _VerificationSection(),
+              _ImpactSection(),
+              const _ContactSection(),
             ],
           ),
-          SliverToBoxAdapter(
-            child: Column(
-              children: [
-                _HeroSection(
-                  selectedPoint: selectedPoint,
-                  onPointSelected: (index) =>
-                      setState(() => selectedPoint = index),
-                  showRoutes: showRoutes,
-                  showLabs: showLabs,
-                  showImpact: showImpact,
-                ),
-                _IntroSection(),
-                _HowItWorksSection(),
-                _MapSection(
-                  selectedPoint: selectedPoint,
-                  onPointSelected: (index) =>
-                      setState(() => selectedPoint = index),
-                  showRoutes: showRoutes,
-                  showLabs: showLabs,
-                  showImpact: showImpact,
-                  onRoutesChanged: (value) =>
-                      setState(() => showRoutes = value),
-                  onLabsChanged: (value) => setState(() => showLabs = value),
-                  onImpactChanged: (value) =>
-                      setState(() => showImpact = value),
-                ),
-                _VerificationSection(),
-                _ImpactSection(),
-                const _ContactSection(),
-              ],
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
