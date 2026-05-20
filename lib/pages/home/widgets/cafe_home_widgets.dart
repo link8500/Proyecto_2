@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:latlong2/latlong.dart';
 
 class HomeLandingContent extends StatelessWidget {
   const HomeLandingContent({
@@ -468,6 +471,21 @@ class _MapPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final selected = mapPoints[selectedPoint];
+    final markerWidgets = [
+      for (var i = 0; i < mapPoints.length; i++)
+        Marker(
+          point: mapPoints[i].position,
+          width: i == selectedPoint ? 168 : 46,
+          height: i == selectedPoint ? 88 : 46,
+          child: _OpenStreetMarker(
+            point: mapPoints[i],
+            selected: i == selectedPoint,
+            onTap: () => onPointSelected(i),
+          ),
+        ),
+    ];
+
     return Container(
       decoration: BoxDecoration(
         color: const Color(0xffdfe9d5),
@@ -477,229 +495,143 @@ class _MapPreview extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: AspectRatio(
         aspectRatio: compact ? 1.05 : 1.28,
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final size = constraints.biggest;
-            return Stack(
+        child: Stack(
+          children: [
+            FlutterMap(
+              options: MapOptions(
+                initialCenter: selected.position,
+                initialZoom: 11.5,
+                interactionOptions: const InteractionOptions(
+                  flags:
+                      InteractiveFlag.drag |
+                      InteractiveFlag.flingAnimation |
+                      InteractiveFlag.pinchZoom |
+                      InteractiveFlag.doubleTapZoom |
+                      InteractiveFlag.scrollWheelZoom,
+                ),
+              ),
               children: [
-                Positioned.fill(
-                  child: CustomPaint(
-                    painter: _OriginMapPainter(
-                      selectedPoint: selectedPoint,
-                      showRoutes: showRoutes,
-                      showLabs: showLabs,
-                      showImpact: showImpact,
-                    ),
-                  ),
+                TileLayer(
+                  urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                  userAgentPackageName: 'com.example.proyect_2',
                 ),
-                const Positioned(
-                  left: 18,
-                  top: 16,
-                  child: _MapPill(label: 'Matagalpa, Nicaragua'),
-                ),
-                for (var i = 0; i < mapPoints.length; i++)
-                  _PointButton(
-                    point: mapPoints[i],
-                    size: size,
-                    selected: i == selectedPoint,
-                    onTap: () => onPointSelected(i),
+                if (showImpact)
+                  CircleLayer(
+                    circles: [
+                      CircleMarker(
+                        point: mapPoints[3].position,
+                        radius: 1700,
+                        useRadiusInMeter: true,
+                        color: const Color(0xffffc857).withValues(alpha: .24),
+                        borderColor: const Color(0xffffc857),
+                        borderStrokeWidth: 2,
+                      ),
+                    ],
                   ),
+                if (showLabs)
+                  CircleLayer(
+                    circles: [
+                      CircleMarker(
+                        point: mapPoints[2].position,
+                        radius: 1400,
+                        useRadiusInMeter: true,
+                        color: const Color(0xfff26b4f).withValues(alpha: .22),
+                        borderColor: const Color(0xfff26b4f),
+                        borderStrokeWidth: 2,
+                      ),
+                    ],
+                  ),
+                if (showRoutes)
+                  PolylineLayer(
+                    polylines: [
+                      Polyline(
+                        points: mapPoints
+                            .map((point) => point.position)
+                            .toList(),
+                        color: const Color(0xff163d2c),
+                        strokeWidth: 4,
+                      ),
+                    ],
+                  ),
+                MarkerLayer(markers: markerWidgets),
               ],
-            );
-          },
+            ),
+            const Positioned(
+              left: 18,
+              top: 16,
+              child: _MapPill(label: 'Las Segovias / Matagalpa'),
+            ),
+          ],
         ),
       ),
     );
   }
 }
 
-class _OriginMapPainter extends CustomPainter {
-  const _OriginMapPainter({
-    required this.selectedPoint,
-    required this.showRoutes,
-    required this.showLabs,
-    required this.showImpact,
-  });
-
-  final int selectedPoint;
-  final bool showRoutes;
-  final bool showLabs;
-  final bool showImpact;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final bg = Paint()..color = const Color(0xffe7efdb);
-    canvas.drawRect(Offset.zero & size, bg);
-
-    final mountain = Paint()..color = const Color(0xffb8cda8);
-    final path = Path()
-      ..moveTo(0, size.height * .64)
-      ..cubicTo(
-        size.width * .16,
-        size.height * .26,
-        size.width * .34,
-        size.height * .62,
-        size.width * .5,
-        size.height * .38,
-      )
-      ..cubicTo(
-        size.width * .68,
-        size.height * .1,
-        size.width * .78,
-        size.height * .55,
-        size.width,
-        size.height * .26,
-      )
-      ..lineTo(size.width, size.height)
-      ..lineTo(0, size.height)
-      ..close();
-    canvas.drawPath(path, mountain);
-
-    final farmRows = Paint()
-      ..color = const Color(0xff839f72).withValues(alpha: .28)
-      ..strokeWidth = 2;
-    for (var i = 0; i < 9; i++) {
-      final y = size.height * (.56 + i * .045);
-      canvas.drawLine(
-        Offset(size.width * .08, y),
-        Offset(size.width * .92, y - size.height * .08),
-        farmRows,
-      );
-    }
-
-    final river = Paint()
-      ..color = const Color(0xff6da7b8)
-      ..strokeWidth = 9
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round;
-    final riverPath = Path()
-      ..moveTo(size.width * .04, size.height * .2)
-      ..cubicTo(
-        size.width * .22,
-        size.height * .42,
-        size.width * .34,
-        size.height * .2,
-        size.width * .5,
-        size.height * .5,
-      )
-      ..cubicTo(
-        size.width * .64,
-        size.height * .78,
-        size.width * .8,
-        size.height * .55,
-        size.width * .96,
-        size.height * .78,
-      );
-    canvas.drawPath(riverPath, river);
-
-    if (showImpact) {
-      final impact = Paint()
-        ..color = const Color(0xffffc857).withValues(alpha: .22);
-      canvas.drawCircle(
-        Offset(size.width * .7, size.height * .67),
-        size.shortestSide * .18,
-        impact,
-      );
-    }
-
-    if (showLabs) {
-      final lab = Paint()
-        ..color = const Color(0xfff26b4f).withValues(alpha: .18);
-      canvas.drawCircle(
-        Offset(size.width * .43, size.height * .35),
-        size.shortestSide * .13,
-        lab,
-      );
-    }
-
-    if (showRoutes) {
-      final route = Paint()
-        ..color = const Color(0xff163d2c)
-        ..strokeWidth = 3
-        ..style = PaintingStyle.stroke
-        ..strokeCap = StrokeCap.round;
-      final faded = Paint()
-        ..color = const Color(0xff596d5f).withValues(alpha: .58)
-        ..strokeWidth = 2
-        ..style = PaintingStyle.stroke
-        ..strokeCap = StrokeCap.round;
-
-      for (var i = 0; i < mapPoints.length - 1; i++) {
-        final from = _scale(mapPoints[i].position, size);
-        final to = _scale(mapPoints[i + 1].position, size);
-        final control = Offset((from.dx + to.dx) / 2, from.dy - 80);
-        final routePath = Path()
-          ..moveTo(from.dx, from.dy)
-          ..quadraticBezierTo(control.dx, control.dy, to.dx, to.dy);
-        canvas.drawPath(
-          routePath,
-          i == selectedPoint || i + 1 == selectedPoint ? route : faded,
-        );
-      }
-    }
-  }
-
-  Offset _scale(Offset point, Size size) {
-    return Offset(point.dx * size.width, point.dy * size.height);
-  }
-
-  @override
-  bool shouldRepaint(covariant _OriginMapPainter oldDelegate) {
-    return selectedPoint != oldDelegate.selectedPoint ||
-        showRoutes != oldDelegate.showRoutes ||
-        showLabs != oldDelegate.showLabs ||
-        showImpact != oldDelegate.showImpact;
-  }
-}
-
-class _PointButton extends StatelessWidget {
-  const _PointButton({
+class _OpenStreetMarker extends StatelessWidget {
+  const _OpenStreetMarker({
     required this.point,
-    required this.size,
     required this.selected,
     required this.onTap,
   });
 
   final MapPoint point;
-  final Size size;
   final bool selected;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final position = Offset(
-      point.position.dx * size.width,
-      point.position.dy * size.height,
+    final marker = Container(
+      width: 42,
+      height: 42,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: selected ? const Color(0xffffc857) : Colors.white,
+        border: Border.all(color: const Color(0xff163d2c), width: 2),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: .18),
+            blurRadius: 12,
+            offset: const Offset(0, 5),
+          ),
+        ],
+      ),
+      child: Icon(point.icon, color: const Color(0xff163d2c), size: 20),
     );
 
-    return Positioned(
-      left: position.dx - 19,
-      top: position.dy - 19,
-      child: Tooltip(
-        message: point.title,
-        child: InkWell(
-          onTap: onTap,
-          customBorder: const CircleBorder(),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 180),
-            width: selected ? 44 : 36,
-            height: selected ? 44 : 36,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: selected ? const Color(0xffffc857) : Colors.white,
-              border: Border.all(color: const Color(0xff163d2c), width: 2),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: .16),
-                  blurRadius: 12,
-                  offset: const Offset(0, 6),
+    return GestureDetector(
+      onTap: onTap,
+      child: selected
+          ? Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                marker,
+                const SizedBox(height: 6),
+                Container(
+                  constraints: const BoxConstraints(maxWidth: 150),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 7,
+                  ),
+                  decoration: BoxDecoration(
+                    color: const Color(0xfffffbf2),
+                    borderRadius: BorderRadius.circular(6),
+                    border: Border.all(color: const Color(0xffd6cab2)),
+                  ),
+                  child: Text(
+                    point.title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: Color(0xff17251d),
+                      fontSize: 12,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
                 ),
               ],
-            ),
-            child: Icon(point.icon, color: const Color(0xff163d2c), size: 20),
-          ),
-        ),
-      ),
+            )
+          : marker,
     );
   }
 }
@@ -777,6 +709,96 @@ class _MapDetails extends StatelessWidget {
           ),
           const SizedBox(height: 14),
           const _Legend(),
+          const SizedBox(height: 18),
+          const _LocationTools(),
+        ],
+      ),
+    );
+  }
+}
+
+class _LocationTools extends StatefulWidget {
+  const _LocationTools();
+
+  @override
+  State<_LocationTools> createState() => _LocationToolsState();
+}
+
+class _LocationToolsState extends State<_LocationTools> {
+  String status = 'Geolocalizacion lista para validar rutas rurales.';
+  bool loading = false;
+
+  Future<void> _locateUser() async {
+    setState(() {
+      loading = true;
+      status = 'Buscando ubicacion...';
+    });
+
+    try {
+      var permission = await Geolocator.checkPermission();
+      if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+      }
+
+      if (permission == LocationPermission.denied ||
+          permission == LocationPermission.deniedForever) {
+        setState(() {
+          status = 'Permiso de ubicacion denegado.';
+        });
+        return;
+      }
+
+      final position = await Geolocator.getCurrentPosition();
+
+      setState(() {
+        status =
+            'Ubicacion detectada: ${position.latitude.toStringAsFixed(4)}, ${position.longitude.toStringAsFixed(4)}.';
+      });
+    } catch (_) {
+      setState(() {
+        status = 'No se pudo obtener la ubicacion en este navegador.';
+      });
+    } finally {
+      if (mounted) {
+        setState(() => loading = false);
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: const Color(0xfff1f5ea),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            status,
+            style: const TextStyle(color: Color(0xff4e5d53), height: 1.35),
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            onPressed: loading ? null : _locateUser,
+            icon: loading
+                ? const SizedBox(
+                    width: 16,
+                    height: 16,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Icon(Icons.my_location_outlined),
+            label: const Text('Usar mi ubicacion'),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: const Color(0xff163d2c),
+              side: const BorderSide(color: Color(0xff163d2c)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(6),
+              ),
+            ),
+          ),
         ],
       ),
     );
@@ -1298,7 +1320,7 @@ class MapPoint {
   final String type;
   final String title;
   final String description;
-  final Offset position;
+  final LatLng position;
   final IconData icon;
 }
 
@@ -1308,7 +1330,7 @@ const mapPoints = [
     title: 'Zona cafetalera norte',
     description:
         'El ciclo inicia en comunidades productoras donde suelo, agua y cosecha dependen entre si.',
-    position: Offset(.2, .62),
+    position: LatLng(13.0914, -86.0008),
     icon: Icons.agriculture_outlined,
   ),
   MapPoint(
@@ -1316,7 +1338,7 @@ const mapPoints = [
     title: 'Beneficio humedo',
     description:
         'Aqui el sistema convencional registra el grano, pero suele perder de vista pulpa, cascara y aguas mieles.',
-    position: Offset(.43, .36),
+    position: LatLng(13.0362, -85.9187),
     icon: Icons.factory_outlined,
   ),
   MapPoint(
@@ -1324,7 +1346,7 @@ const mapPoints = [
     title: 'Punto de riesgo hidrico',
     description:
         'La plataforma alerta cuando la carga organica y la acidez pueden amenazar quebradas o suelos.',
-    position: Offset(.62, .48),
+    position: LatLng(13.0011, -85.8744),
     icon: Icons.science_outlined,
   ),
   MapPoint(
@@ -1332,7 +1354,7 @@ const mapPoints = [
     title: 'Parcela regenerativa',
     description:
         'La biomasa se confirma como abono organico, cerrando el ciclo y generando evidencia de impacto cero.',
-    position: Offset(.78, .7),
+    position: LatLng(12.9517, -85.8389),
     icon: Icons.eco_outlined,
   ),
 ];
