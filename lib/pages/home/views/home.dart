@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:latlong2/latlong.dart';
 
 import '../widgets/cafe_home_widgets.dart';
 
@@ -14,6 +15,7 @@ class _CafeHomePageState extends State<CafeHomePage> {
   bool showRoutes = true;
   bool showLabs = true;
   bool showImpact = true;
+  LatLng? userLocation;
 
   @override
   Widget build(BuildContext context) {
@@ -24,9 +26,11 @@ class _CafeHomePageState extends State<CafeHomePage> {
         showRoutes: showRoutes,
         showLabs: showLabs,
         showImpact: showImpact,
+        userLocation: userLocation,
         onRoutesChanged: (value) => setState(() => showRoutes = value),
         onLabsChanged: (value) => setState(() => showLabs = value),
         onImpactChanged: (value) => setState(() => showImpact = value),
+        onUserLocationChanged: (value) => setState(() => userLocation = value),
       ),
     );
   }

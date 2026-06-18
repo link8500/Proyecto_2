@@ -3,6 +3,8 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../../shared/app_colors.dart';
+
 class HomeLandingContent extends StatelessWidget {
   const HomeLandingContent({
     super.key,
@@ -11,9 +13,11 @@ class HomeLandingContent extends StatelessWidget {
     required this.showRoutes,
     required this.showLabs,
     required this.showImpact,
+    required this.userLocation,
     required this.onRoutesChanged,
     required this.onLabsChanged,
     required this.onImpactChanged,
+    required this.onUserLocationChanged,
   });
 
   final int selectedPoint;
@@ -21,9 +25,11 @@ class HomeLandingContent extends StatelessWidget {
   final bool showRoutes;
   final bool showLabs;
   final bool showImpact;
+  final LatLng? userLocation;
   final ValueChanged<bool> onRoutesChanged;
   final ValueChanged<bool> onLabsChanged;
   final ValueChanged<bool> onImpactChanged;
+  final ValueChanged<LatLng> onUserLocationChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -31,13 +37,21 @@ class HomeLandingContent extends StatelessWidget {
       slivers: [
         SliverAppBar(
           pinned: true,
-          backgroundColor: const Color(0xfffffbf2),
-          surfaceTintColor: const Color(0xfffffbf2),
+          backgroundColor: AppColors.cream,
+          surfaceTintColor: AppColors.cream,
           title: const _Brand(),
           actions: [
             _NavLink(label: 'Proceso', onTap: () {}),
             _NavLink(label: 'Mapa', onTap: () {}),
             _NavLink(label: 'Impacto', onTap: () {}),
+            _NavLink(
+              label: 'Marketplace',
+              onTap: () => Navigator.of(context).pushNamed('/marketplace'),
+            ),
+            _NavLink(
+              label: 'Login',
+              onTap: () => Navigator.of(context).pushNamed('/login'),
+            ),
             const SizedBox(width: 10),
           ],
         ),
@@ -50,6 +64,7 @@ class HomeLandingContent extends StatelessWidget {
                 showRoutes: showRoutes,
                 showLabs: showLabs,
                 showImpact: showImpact,
+                userLocation: userLocation,
               ),
               _IntroSection(),
               _HowItWorksSection(),
@@ -59,9 +74,11 @@ class HomeLandingContent extends StatelessWidget {
                 showRoutes: showRoutes,
                 showLabs: showLabs,
                 showImpact: showImpact,
+                userLocation: userLocation,
                 onRoutesChanged: onRoutesChanged,
                 onLabsChanged: onLabsChanged,
                 onImpactChanged: onImpactChanged,
+                onUserLocationChanged: onUserLocationChanged,
               ),
               _VerificationSection(),
               _ImpactSection(),
@@ -84,16 +101,13 @@ class _Brand extends StatelessWidget {
       children: [
         CircleAvatar(
           radius: 16,
-          backgroundColor: Color(0xff163d2c),
-          child: Icon(Icons.eco, color: Color(0xffffc857), size: 18),
+          backgroundColor: AppColors.sage,
+          backgroundImage: AssetImage("images/Logo2.png"),
         ),
         SizedBox(width: 10),
         Text(
           'Sistema Biocentrico',
-          style: TextStyle(
-            color: Color(0xff1f2a24),
-            fontWeight: FontWeight.w900,
-          ),
+          style: TextStyle(color: AppColors.ink, fontWeight: FontWeight.w900),
         ),
       ],
     );
@@ -116,7 +130,7 @@ class _NavLink extends StatelessWidget {
       child: Text(
         label,
         style: const TextStyle(
-          color: Color(0xff38463e),
+          color: AppColors.pine,
           fontWeight: FontWeight.w700,
         ),
       ),
@@ -131,6 +145,7 @@ class _HeroSection extends StatelessWidget {
     required this.showRoutes,
     required this.showLabs,
     required this.showImpact,
+    required this.userLocation,
   });
 
   final int selectedPoint;
@@ -138,6 +153,7 @@ class _HeroSection extends StatelessWidget {
   final bool showRoutes;
   final bool showLabs;
   final bool showImpact;
+  final LatLng? userLocation;
 
   @override
   Widget build(BuildContext context) {
@@ -145,7 +161,7 @@ class _HeroSection extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      color: const Color(0xfffffbf2),
+      color: AppColors.cream,
       padding: EdgeInsets.fromLTRB(
         compact ? 20 : 54,
         compact ? 36 : 68,
@@ -166,6 +182,7 @@ class _HeroSection extends StatelessWidget {
                     showRoutes: showRoutes,
                     showLabs: showLabs,
                     showImpact: showImpact,
+                    userLocation: userLocation,
                     compact: true,
                   ),
                 ],
@@ -182,6 +199,7 @@ class _HeroSection extends StatelessWidget {
                       showRoutes: showRoutes,
                       showLabs: showLabs,
                       showImpact: showImpact,
+                      userLocation: userLocation,
                       compact: false,
                     ),
                   ),
@@ -205,22 +223,18 @@ class _HeroCopy extends StatelessWidget {
         const _Eyebrow('Reingenieria tecnologica cafetalera'),
         const SizedBox(height: 16),
         Text(
-          'Trazabilidad circular para que el cafe le rinda cuentas a la vida.',
+          'Certificamos el camino de cada grano',
           style: TextStyle(
             fontSize: compact ? 42 : 68,
             height: .98,
             fontWeight: FontWeight.w900,
-            color: const Color(0xff17251d),
+            color: AppColors.ink,
           ),
         ),
         const SizedBox(height: 22),
         const Text(
           'Una plataforma informativa para monitorear pulpa, cascara y aguas mieles desde el beneficio hasta su disposicion final, evitando que la biomasa se pierda como desecho invisible.',
-          style: TextStyle(
-            color: Color(0xff4e5d53),
-            fontSize: 18,
-            height: 1.45,
-          ),
+          style: TextStyle(color: AppColors.muted, fontSize: 18, height: 1.45),
         ),
         const SizedBox(height: 28),
         Wrap(
@@ -228,11 +242,11 @@ class _HeroCopy extends StatelessWidget {
           runSpacing: 12,
           children: [
             FilledButton.icon(
-              onPressed: () {},
-              icon: const Icon(Icons.verified_outlined),
-              label: const Text('Ver flujo circular'),
+              onPressed: () => Navigator.of(context).pushNamed('/login'),
+              icon: const Icon(Icons.login),
+              label: const Text('Iniciar sesion'),
               style: FilledButton.styleFrom(
-                backgroundColor: const Color(0xff163d2c),
+                backgroundColor: AppColors.forest,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(
                   horizontal: 18,
@@ -244,16 +258,32 @@ class _HeroCopy extends StatelessWidget {
               ),
             ),
             OutlinedButton.icon(
-              onPressed: () {},
-              icon: const Icon(Icons.map_outlined),
-              label: const Text('Explorar trazabilidad'),
+              onPressed: () => Navigator.of(context).pushNamed('/marketplace'),
+              icon: const Icon(Icons.storefront_outlined),
+              label: const Text('Marketplace'),
               style: OutlinedButton.styleFrom(
-                foregroundColor: const Color(0xff163d2c),
+                foregroundColor: AppColors.forest,
                 padding: const EdgeInsets.symmetric(
                   horizontal: 18,
                   vertical: 16,
                 ),
-                side: const BorderSide(color: Color(0xff163d2c)),
+                side: const BorderSide(color: AppColors.forest),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(6),
+                ),
+              ),
+            ),
+            OutlinedButton.icon(
+              onPressed: () => Navigator.of(context).pushNamed('/publicar'),
+              icon: const Icon(Icons.add_circle_outline),
+              label: const Text('Publicar cosecha'),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppColors.pine,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 16,
+                ),
+                side: const BorderSide(color: AppColors.pine),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(6),
                 ),
@@ -312,7 +342,7 @@ class _HowItWorksSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _Section(
-      color: const Color(0xfff1f5ea),
+      color: AppColors.sage,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -363,9 +393,11 @@ class _MapSection extends StatelessWidget {
     required this.showRoutes,
     required this.showLabs,
     required this.showImpact,
+    required this.userLocation,
     required this.onRoutesChanged,
     required this.onLabsChanged,
     required this.onImpactChanged,
+    required this.onUserLocationChanged,
   });
 
   final int selectedPoint;
@@ -373,9 +405,11 @@ class _MapSection extends StatelessWidget {
   final bool showRoutes;
   final bool showLabs;
   final bool showImpact;
+  final LatLng? userLocation;
   final ValueChanged<bool> onRoutesChanged;
   final ValueChanged<bool> onLabsChanged;
   final ValueChanged<bool> onImpactChanged;
+  final ValueChanged<LatLng> onUserLocationChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -383,7 +417,7 @@ class _MapSection extends StatelessWidget {
     final point = mapPoints[selectedPoint];
 
     return _Section(
-      color: const Color(0xff17251d),
+      color: AppColors.ink,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -393,6 +427,8 @@ class _MapSection extends StatelessWidget {
             'Haz click en un punto y sigue el rastro de la materia.',
             light: true,
           ),
+          const SizedBox(height: 18),
+          _MapSearchBar(onPointSelected: onPointSelected),
           const SizedBox(height: 26),
           compact
               ? Column(
@@ -403,6 +439,7 @@ class _MapSection extends StatelessWidget {
                       showRoutes: showRoutes,
                       showLabs: showLabs,
                       showImpact: showImpact,
+                      userLocation: userLocation,
                       compact: true,
                     ),
                     const SizedBox(height: 18),
@@ -414,6 +451,7 @@ class _MapSection extends StatelessWidget {
                       onRoutesChanged: onRoutesChanged,
                       onLabsChanged: onLabsChanged,
                       onImpactChanged: onImpactChanged,
+                      onUserLocationChanged: onUserLocationChanged,
                     ),
                   ],
                 )
@@ -428,6 +466,7 @@ class _MapSection extends StatelessWidget {
                         showRoutes: showRoutes,
                         showLabs: showLabs,
                         showImpact: showImpact,
+                        userLocation: userLocation,
                         compact: false,
                       ),
                     ),
@@ -442,6 +481,7 @@ class _MapSection extends StatelessWidget {
                         onRoutesChanged: onRoutesChanged,
                         onLabsChanged: onLabsChanged,
                         onImpactChanged: onImpactChanged,
+                        onUserLocationChanged: onUserLocationChanged,
                       ),
                     ),
                   ],
@@ -452,13 +492,105 @@ class _MapSection extends StatelessWidget {
   }
 }
 
-class _MapPreview extends StatelessWidget {
+class _MapSearchBar extends StatelessWidget {
+  const _MapSearchBar({required this.onPointSelected});
+
+  final ValueChanged<int> onPointSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 720),
+      child: Autocomplete<MapPoint>(
+        displayStringForOption: _displayOption,
+        optionsBuilder: (textEditingValue) {
+          final query = textEditingValue.text.trim().toLowerCase();
+          if (query.isEmpty) return const Iterable<MapPoint>.empty();
+
+          return mapPoints
+              .where((point) {
+                final searchable =
+                    '${point.route} ${point.type} ${point.title} ${point.description} ${point.searchAliases}'
+                        .toLowerCase();
+                return searchable.contains(query);
+              })
+              .take(8);
+        },
+        onSelected: (point) {
+          final index = mapPoints.indexOf(point);
+          if (index != -1) onPointSelected(index);
+        },
+        fieldViewBuilder: (context, controller, focusNode, onFieldSubmitted) {
+          return TextField(
+            controller: controller,
+            focusNode: focusNode,
+            style: const TextStyle(color: AppColors.ink),
+            decoration: InputDecoration(
+              hintText: 'Buscar finca, usuario o empresa',
+              prefixIcon: const Icon(Icons.search, color: AppColors.pine),
+              suffixIcon: IconButton(
+                tooltip: 'Limpiar busqueda',
+                onPressed: controller.clear,
+                icon: const Icon(Icons.close),
+              ),
+              filled: true,
+              fillColor: AppColors.cream,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+                borderSide: BorderSide.none,
+              ),
+            ),
+          );
+        },
+        optionsViewBuilder: (context, onSelected, options) {
+          return Align(
+            alignment: Alignment.topLeft,
+            child: Material(
+              elevation: 8,
+              borderRadius: BorderRadius.circular(8),
+              clipBehavior: Clip.antiAlias,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 720),
+                child: ListView.separated(
+                  padding: EdgeInsets.zero,
+                  shrinkWrap: true,
+                  itemCount: options.length,
+                  separatorBuilder: (_, __) =>
+                      const Divider(height: 1, color: AppColors.line),
+                  itemBuilder: (context, index) {
+                    final point = options.elementAt(index);
+                    return ListTile(
+                      leading: Icon(
+                        point.icon,
+                        color: _routeColor(point.route),
+                      ),
+                      title: Text(_displayOption(point)),
+                      subtitle: Text(point.description),
+                      onTap: () => onSelected(point),
+                    );
+                  },
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  static String _displayOption(MapPoint point) {
+    return '${_shortRouteName(point.route)} - ${point.title}';
+  }
+}
+
+class _MapPreview extends StatefulWidget {
   const _MapPreview({
     required this.selectedPoint,
     required this.onPointSelected,
     required this.showRoutes,
     required this.showLabs,
     required this.showImpact,
+    required this.userLocation,
     required this.compact,
   });
 
@@ -467,47 +599,103 @@ class _MapPreview extends StatelessWidget {
   final bool showRoutes;
   final bool showLabs;
   final bool showImpact;
+  final LatLng? userLocation;
   final bool compact;
 
   @override
+  State<_MapPreview> createState() => _MapPreviewState();
+}
+
+class _MapPreviewState extends State<_MapPreview> {
+  final MapController mapController = MapController();
+  bool mapReady = false;
+
+  @override
+  void didUpdateWidget(covariant _MapPreview oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (mapReady &&
+        widget.userLocation != null &&
+        widget.userLocation != oldWidget.userLocation) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && mapReady) {
+          try {
+            mapController.move(widget.userLocation!, 13);
+          } catch (_) {
+            // Ignore map commands while flutter_map is rebuilding internally.
+          }
+        }
+      });
+    }
+
+    if (mapReady && widget.selectedPoint != oldWidget.selectedPoint) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && mapReady) {
+          try {
+            final currentZoom = mapController.camera.zoom;
+            mapController.move(
+              mapPoints[widget.selectedPoint].position,
+              currentZoom < 11 ? 11 : currentZoom,
+            );
+          } catch (_) {
+            // Ignore map commands while flutter_map is rebuilding internally.
+          }
+        }
+      });
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final selected = mapPoints[selectedPoint];
+    final selected = mapPoints[widget.selectedPoint];
     final markerWidgets = [
+      if (widget.userLocation != null)
+        Marker(
+          point: widget.userLocation!,
+          width: 54,
+          height: 54,
+          child: const _UserLocationMarker(),
+        ),
       for (var i = 0; i < mapPoints.length; i++)
         Marker(
           point: mapPoints[i].position,
-          width: i == selectedPoint ? 168 : 46,
-          height: i == selectedPoint ? 88 : 46,
+          width: i == widget.selectedPoint ? 168 : 46,
+          height: i == widget.selectedPoint ? 104 : 46,
           child: _OpenStreetMarker(
             point: mapPoints[i],
-            selected: i == selectedPoint,
-            onTap: () => onPointSelected(i),
+            selected: i == widget.selectedPoint,
+            color: _routeColor(mapPoints[i].route),
+            onTap: () => widget.onPointSelected(i),
           ),
         ),
     ];
 
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xffdfe9d5),
+        color: AppColors.sage,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: const Color(0xffc5d1bd)),
+        border: Border.all(color: AppColors.line),
       ),
       clipBehavior: Clip.antiAlias,
       child: AspectRatio(
-        aspectRatio: compact ? 1.05 : 1.28,
+        aspectRatio: widget.compact ? 1.05 : 1.28,
         child: Stack(
           children: [
             FlutterMap(
+              mapController: mapController,
               options: MapOptions(
-                initialCenter: selected.position,
-                initialZoom: 11.5,
-                interactionOptions: const InteractionOptions(
+                initialCenter: widget.userLocation ?? selected.position,
+                initialZoom: widget.userLocation == null ? 10 : 13,
+                onMapReady: () {
+                  if (mounted) {
+                    setState(() => mapReady = true);
+                  }
+                },
+                interactionOptions: InteractionOptions(
                   flags:
                       InteractiveFlag.drag |
                       InteractiveFlag.flingAnimation |
                       InteractiveFlag.pinchZoom |
-                      InteractiveFlag.doubleTapZoom |
-                      InteractiveFlag.scrollWheelZoom,
+                      InteractiveFlag.doubleTapZoom,
                 ),
               ),
               children: [
@@ -515,42 +703,47 @@ class _MapPreview extends StatelessWidget {
                   urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
                   userAgentPackageName: 'com.example.proyect_2',
                 ),
-                if (showImpact)
+                if (widget.showImpact)
                   CircleLayer(
                     circles: [
-                      CircleMarker(
-                        point: mapPoints[3].position,
-                        radius: 1700,
-                        useRadiusInMeter: true,
-                        color: const Color(0xffffc857).withValues(alpha: .24),
-                        borderColor: const Color(0xffffc857),
-                        borderStrokeWidth: 2,
-                      ),
+                      for (final route in biomassRoutes)
+                        CircleMarker(
+                          point: route.points.last.position,
+                          radius: 1700,
+                          useRadiusInMeter: true,
+                          color: route.color.withValues(alpha: .18),
+                          borderColor: route.color,
+                          borderStrokeWidth: 2,
+                        ),
                     ],
                   ),
-                if (showLabs)
+                if (widget.showLabs)
                   CircleLayer(
                     circles: [
-                      CircleMarker(
-                        point: mapPoints[2].position,
-                        radius: 1400,
-                        useRadiusInMeter: true,
-                        color: const Color(0xfff26b4f).withValues(alpha: .22),
-                        borderColor: const Color(0xfff26b4f),
-                        borderStrokeWidth: 2,
-                      ),
+                      for (final route in biomassRoutes)
+                        CircleMarker(
+                          point: route.points.length > 1
+                              ? route.points[1].position
+                              : route.points.first.position,
+                          radius: 950,
+                          useRadiusInMeter: true,
+                          color: AppColors.clay.withValues(alpha: .18),
+                          borderColor: AppColors.clay,
+                          borderStrokeWidth: 2,
+                        ),
                     ],
                   ),
-                if (showRoutes)
+                if (widget.showRoutes)
                   PolylineLayer(
                     polylines: [
-                      Polyline(
-                        points: mapPoints
-                            .map((point) => point.position)
-                            .toList(),
-                        color: const Color(0xff163d2c),
-                        strokeWidth: 4,
-                      ),
+                      for (final route in biomassRoutes)
+                        Polyline(
+                          points: route.points
+                              .map((point) => point.position)
+                              .toList(),
+                          color: route.color,
+                          strokeWidth: 4,
+                        ),
                     ],
                   ),
                 MarkerLayer(markers: markerWidgets),
@@ -561,7 +754,127 @@ class _MapPreview extends StatelessWidget {
               top: 16,
               child: _MapPill(label: 'Las Segovias / Matagalpa'),
             ),
+            Positioned(
+              right: 18,
+              bottom: 18,
+              child: _MapZoomControls(
+                controller: mapController,
+                enabled: mapReady,
+              ),
+            ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _MapZoomControls extends StatefulWidget {
+  const _MapZoomControls({required this.controller, required this.enabled});
+
+  final MapController controller;
+  final bool enabled;
+
+  @override
+  State<_MapZoomControls> createState() => _MapZoomControlsState();
+}
+
+class _MapZoomControlsState extends State<_MapZoomControls> {
+  bool coolingDown = false;
+  DateTime lastZoomAt = DateTime.fromMillisecondsSinceEpoch(0);
+
+  void _zoomBy(double delta) {
+    if (!widget.enabled || coolingDown) return;
+    final now = DateTime.now();
+    if (now.difference(lastZoomAt).inMilliseconds < 450) return;
+    lastZoomAt = now;
+
+    coolingDown = true;
+    if (mounted) setState(() {});
+    try {
+      final camera = widget.controller.camera;
+      final nextZoom = (camera.zoom + delta).clamp(7.0, 17.0);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        try {
+          widget.controller.move(camera.center, nextZoom);
+        } catch (_) {
+          // Ignore taps that arrive while flutter_map is rebuilding internally.
+        }
+      });
+    } catch (_) {
+      // The map can briefly reject commands while rebuilding; ignore the tap.
+    }
+
+    Future.delayed(const Duration(milliseconds: 450), () {
+      if (mounted) {
+        setState(() => coolingDown = false);
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final canTap = widget.enabled && !coolingDown;
+
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: AppColors.cream,
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Padding(
+            padding: EdgeInsets.fromLTRB(8, 5, 8, 3),
+            child: Text(
+              'Doble click',
+              style: TextStyle(
+                color: AppColors.ink,
+                fontSize: 11,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ),
+          IconButton(
+            tooltip: 'Acercar',
+            onPressed: canTap ? () => _zoomBy(1) : null,
+            icon: const Icon(Icons.add),
+            color: AppColors.forest,
+          ),
+          const SizedBox(height: 2),
+          IconButton(
+            tooltip: 'Alejar',
+            onPressed: canTap ? () => _zoomBy(-1) : null,
+            icon: const Icon(Icons.remove),
+            color: AppColors.forest,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _UserLocationMarker extends StatelessWidget {
+  const _UserLocationMarker();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: AppColors.water.withValues(alpha: .18),
+      ),
+      child: Center(
+        child: Container(
+          width: 22,
+          height: 22,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: AppColors.water,
+            border: Border.all(color: Colors.white, width: 3),
+          ),
         ),
       ),
     );
@@ -572,11 +885,13 @@ class _OpenStreetMarker extends StatelessWidget {
   const _OpenStreetMarker({
     required this.point,
     required this.selected,
+    required this.color,
     required this.onTap,
   });
 
   final MapPoint point;
   final bool selected;
+  final Color color;
   final VoidCallback onTap;
 
   @override
@@ -586,8 +901,8 @@ class _OpenStreetMarker extends StatelessWidget {
       height: 42,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: selected ? const Color(0xffffc857) : Colors.white,
-        border: Border.all(color: const Color(0xff163d2c), width: 2),
+        color: selected ? color : Colors.white,
+        border: Border.all(color: color, width: 2),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: .18),
@@ -596,7 +911,7 @@ class _OpenStreetMarker extends StatelessWidget {
           ),
         ],
       ),
-      child: Icon(point.icon, color: const Color(0xff163d2c), size: 20),
+      child: Icon(point.icon, color: selected ? Colors.white : color, size: 20),
     );
 
     return GestureDetector(
@@ -614,19 +929,34 @@ class _OpenStreetMarker extends StatelessWidget {
                     vertical: 7,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xfffffbf2),
+                    color: AppColors.cream,
                     borderRadius: BorderRadius.circular(6),
-                    border: Border.all(color: const Color(0xffd6cab2)),
+                    border: Border.all(color: color),
                   ),
-                  child: Text(
-                    point.title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: Color(0xff17251d),
-                      fontSize: 12,
-                      fontWeight: FontWeight.w900,
-                    ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        _shortRouteName(point.route),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: color,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      Text(
+                        point.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: AppColors.ink,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
@@ -645,6 +975,7 @@ class _MapDetails extends StatelessWidget {
     required this.onRoutesChanged,
     required this.onLabsChanged,
     required this.onImpactChanged,
+    required this.onUserLocationChanged,
   });
 
   final MapPoint point;
@@ -654,22 +985,23 @@ class _MapDetails extends StatelessWidget {
   final ValueChanged<bool> onRoutesChanged;
   final ValueChanged<bool> onLabsChanged;
   final ValueChanged<bool> onImpactChanged;
+  final ValueChanged<LatLng> onUserLocationChanged;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
-        color: const Color(0xfffffbf2),
+        color: AppColors.cream,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            point.type,
+            '${point.route} / ${point.type}',
             style: const TextStyle(
-              color: Color(0xff7c5b11),
+              color: AppColors.gold,
               fontWeight: FontWeight.w900,
             ),
           ),
@@ -677,7 +1009,7 @@ class _MapDetails extends StatelessWidget {
           Text(
             point.title,
             style: const TextStyle(
-              color: Color(0xff17251d),
+              color: AppColors.ink,
               fontSize: 26,
               fontWeight: FontWeight.w900,
             ),
@@ -686,7 +1018,7 @@ class _MapDetails extends StatelessWidget {
           Text(
             point.description,
             style: const TextStyle(
-              color: Color(0xff4e5d53),
+              color: AppColors.muted,
               height: 1.4,
               fontSize: 15,
             ),
@@ -710,7 +1042,7 @@ class _MapDetails extends StatelessWidget {
           const SizedBox(height: 14),
           const _Legend(),
           const SizedBox(height: 18),
-          const _LocationTools(),
+          _LocationTools(onLocationFound: onUserLocationChanged),
         ],
       ),
     );
@@ -718,7 +1050,9 @@ class _MapDetails extends StatelessWidget {
 }
 
 class _LocationTools extends StatefulWidget {
-  const _LocationTools();
+  const _LocationTools({required this.onLocationFound});
+
+  final ValueChanged<LatLng> onLocationFound;
 
   @override
   State<_LocationTools> createState() => _LocationToolsState();
@@ -749,10 +1083,11 @@ class _LocationToolsState extends State<_LocationTools> {
       }
 
       final position = await Geolocator.getCurrentPosition();
+      widget.onLocationFound(LatLng(position.latitude, position.longitude));
 
       setState(() {
         status =
-            'Ubicacion detectada: ${position.latitude.toStringAsFixed(4)}, ${position.longitude.toStringAsFixed(4)}.';
+            'Ubicacion detectada y marcada en el mapa: ${position.latitude.toStringAsFixed(4)}, ${position.longitude.toStringAsFixed(4)}.';
       });
     } catch (_) {
       setState(() {
@@ -770,7 +1105,7 @@ class _LocationToolsState extends State<_LocationTools> {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xfff1f5ea),
+        color: AppColors.sage,
         borderRadius: BorderRadius.circular(8),
       ),
       child: Column(
@@ -778,7 +1113,7 @@ class _LocationToolsState extends State<_LocationTools> {
         children: [
           Text(
             status,
-            style: const TextStyle(color: Color(0xff4e5d53), height: 1.35),
+            style: const TextStyle(color: AppColors.muted, height: 1.35),
           ),
           const SizedBox(height: 10),
           OutlinedButton.icon(
@@ -792,8 +1127,8 @@ class _LocationToolsState extends State<_LocationTools> {
                 : const Icon(Icons.my_location_outlined),
             label: const Text('Usar mi ubicacion'),
             style: OutlinedButton.styleFrom(
-              foregroundColor: const Color(0xff163d2c),
-              side: const BorderSide(color: Color(0xff163d2c)),
+              foregroundColor: AppColors.forest,
+              side: const BorderSide(color: AppColors.forest),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(6),
               ),
@@ -823,7 +1158,7 @@ class _LayerToggle extends StatelessWidget {
       dense: true,
       title: Text(label, style: const TextStyle(fontWeight: FontWeight.w700)),
       value: value,
-      activeThumbColor: const Color(0xff163d2c),
+      activeThumbColor: AppColors.forest,
       onChanged: onChanged,
     );
   }
@@ -875,7 +1210,7 @@ class _ImpactSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _Section(
-      color: const Color(0xfffff2cc),
+      color: const Color(0xfffff0c8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -920,7 +1255,7 @@ class _ContactSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      color: const Color(0xff17251d),
+      color: AppColors.ink,
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 56),
       child: Center(
         child: ConstrainedBox(
@@ -950,7 +1285,7 @@ class _ContactSection extends StatelessWidget {
                     Text(
                       'Hablemos para registrar beneficios, productores, rutas de biomasa y certificados de impacto cero.',
                       style: TextStyle(
-                        color: Color(0xffcbd8ce),
+                        color: Color(0xffc9d7cf),
                         fontSize: 16,
                         height: 1.4,
                       ),
@@ -962,7 +1297,7 @@ class _ContactSection extends StatelessWidget {
                 width: 360,
                 padding: const EdgeInsets.all(22),
                 decoration: BoxDecoration(
-                  color: const Color(0xfffffbf2),
+                  color: AppColors.cream,
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: const Column(
@@ -1061,7 +1396,7 @@ class _InfoBlock extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, color: const Color(0xff163d2c), size: 30),
+          Icon(icon, color: AppColors.forest, size: 30),
           const SizedBox(height: 18),
           Text(
             title,
@@ -1070,7 +1405,7 @@ class _InfoBlock extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             text,
-            style: const TextStyle(color: Color(0xff4e5d53), height: 1.38),
+            style: const TextStyle(color: AppColors.muted, height: 1.38),
           ),
         ],
       ),
@@ -1098,7 +1433,7 @@ class _StepBlock extends StatelessWidget {
           Text(
             number,
             style: const TextStyle(
-              color: Color(0xffc18b19),
+              color: AppColors.gold,
               fontSize: 28,
               fontWeight: FontWeight.w900,
             ),
@@ -1111,7 +1446,7 @@ class _StepBlock extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             text,
-            style: const TextStyle(color: Color(0xff4e5d53), height: 1.38),
+            style: const TextStyle(color: AppColors.muted, height: 1.38),
           ),
         ],
       ),
@@ -1139,7 +1474,7 @@ class _EvidenceCard extends StatelessWidget {
           Text(
             value,
             style: const TextStyle(
-              color: Color(0xff163d2c),
+              color: AppColors.forest,
               fontSize: 48,
               fontWeight: FontWeight.w900,
             ),
@@ -1152,7 +1487,7 @@ class _EvidenceCard extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             text,
-            style: const TextStyle(color: Color(0xff4e5d53), height: 1.38),
+            style: const TextStyle(color: AppColors.muted, height: 1.38),
           ),
         ],
       ),
@@ -1172,7 +1507,7 @@ class _Panel extends StatelessWidget {
       padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
         color: Colors.white,
-        border: Border.all(color: const Color(0xffe1dccf)),
+        border: Border.all(color: AppColors.line),
         borderRadius: BorderRadius.circular(8),
       ),
       child: child,
@@ -1191,7 +1526,7 @@ class _SectionTitle extends StatelessWidget {
     return Text(
       text,
       style: TextStyle(
-        color: light ? Colors.white : const Color(0xff17251d),
+        color: light ? Colors.white : AppColors.ink,
         fontSize: MediaQuery.sizeOf(context).width < 640 ? 32 : 46,
         height: 1.06,
         fontWeight: FontWeight.w900,
@@ -1211,7 +1546,7 @@ class _Eyebrow extends StatelessWidget {
     return Text(
       text.toUpperCase(),
       style: TextStyle(
-        color: light ? const Color(0xffffc857) : const Color(0xff7c5b11),
+        color: light ? AppColors.gold : AppColors.gold,
         fontSize: 12,
         letterSpacing: 0,
         fontWeight: FontWeight.w900,
@@ -1247,10 +1582,10 @@ class _Legend extends StatelessWidget {
       spacing: 12,
       runSpacing: 8,
       children: [
-        _LegendItem(color: Color(0xff163d2c), label: 'Ruta'),
-        _LegendItem(color: Color(0xfff26b4f), label: 'Laboratorio'),
-        _LegendItem(color: Color(0xffffc857), label: 'Impacto'),
-        _LegendItem(color: Color(0xff6da7b8), label: 'Agua'),
+        _LegendItem(color: AppColors.forest, label: 'Selva Negra'),
+        _LegendItem(color: AppColors.water, label: 'Monteverde'),
+        _LegendItem(color: AppColors.clay, label: 'San Ramon'),
+        _LegendItem(color: AppColors.clay, label: 'Riesgo hidrico'),
       ],
     );
   }
@@ -1291,13 +1626,13 @@ class _ContactLine extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 14),
       child: Row(
         children: [
-          Icon(icon, color: const Color(0xff163d2c)),
+          Icon(icon, color: AppColors.forest),
           const SizedBox(width: 12),
           Expanded(
             child: Text(
               label,
               style: const TextStyle(
-                color: Color(0xff17251d),
+                color: AppColors.ink,
                 fontWeight: FontWeight.w800,
               ),
             ),
@@ -1310,51 +1645,191 @@ class _ContactLine extends StatelessWidget {
 
 class MapPoint {
   const MapPoint({
+    required this.route,
     required this.type,
     required this.title,
     required this.description,
     required this.position,
     required this.icon,
+    this.searchAliases = '',
   });
 
+  final String route;
   final String type;
   final String title;
   final String description;
   final LatLng position;
   final IconData icon;
+  final String searchAliases;
 }
 
-const mapPoints = [
-  MapPoint(
-    type: 'Origen',
-    title: 'Zona cafetalera norte',
-    description:
-        'El ciclo inicia en comunidades productoras donde suelo, agua y cosecha dependen entre si.',
-    position: LatLng(13.0914, -86.0008),
-    icon: Icons.agriculture_outlined,
+class BiomassRoute {
+  const BiomassRoute({
+    required this.name,
+    required this.color,
+    required this.points,
+  });
+
+  final String name;
+  final Color color;
+  final List<MapPoint> points;
+}
+
+const biomassRoutes = [
+  BiomassRoute(
+    name: 'Ruta 1 - Selva Negra',
+    color: AppColors.forest,
+    points: [
+      MapPoint(
+        route: 'Ruta 1 - Selva Negra',
+        type: 'Inicio',
+        title: 'Beneficio humedo',
+        description: 'Recepcion del cafe uva y despulpado.',
+        position: LatLng(12.9960, -85.9185),
+        icon: Icons.factory_outlined,
+      ),
+      MapPoint(
+        route: 'Ruta 1 - Selva Negra',
+        type: 'Paso 1',
+        title: 'Lagunas de estabilizacion',
+        description: 'Tratamiento de aguas mieles.',
+        position: LatLng(12.9927, -85.9216),
+        icon: Icons.water_drop_outlined,
+      ),
+      MapPoint(
+        route: 'Ruta 1 - Selva Negra',
+        type: 'Paso 2',
+        title: 'Patios de compostaje',
+        description: 'Transformacion de cascara.',
+        position: LatLng(12.9898, -85.9142),
+        icon: Icons.compost_outlined,
+      ),
+      MapPoint(
+        route: 'Ruta 1 - Selva Negra',
+        type: 'Paso 3',
+        title: 'Almacen de abono',
+        description: 'Inventario y certificacion de impacto cero.',
+        position: LatLng(12.9988, -85.9105),
+        icon: Icons.inventory_2_outlined,
+      ),
+      MapPoint(
+        route: 'Ruta 1 - Selva Negra',
+        type: 'Destino final',
+        title: 'Fincas asociadas en San Ramon',
+        description: 'Reintegracion del abono al suelo agricola.',
+        position: LatLng(13.0600, -85.8650),
+        icon: Icons.agriculture_outlined,
+      ),
+    ],
   ),
-  MapPoint(
-    type: 'Falla de origen',
-    title: 'Beneficio humedo',
-    description:
-        'Aqui el sistema convencional registra el grano, pero suele perder de vista pulpa, cascara y aguas mieles.',
-    position: LatLng(13.0362, -85.9187),
-    icon: Icons.factory_outlined,
+  BiomassRoute(
+    name: 'Ruta 2 - Hacienda Monteverde',
+    color: AppColors.water,
+    points: [
+      MapPoint(
+        route: 'Ruta 2 - Hacienda Monteverde',
+        type: 'Inicio',
+        title: 'Beneficio humedo',
+        description: 'Generacion de biomasa.',
+        position: LatLng(13.1500, -85.9000),
+        icon: Icons.factory_outlined,
+      ),
+      MapPoint(
+        route: 'Ruta 2 - Hacienda Monteverde',
+        type: 'Paso 1',
+        title: 'Lagunas de estabilizacion internas',
+        description: 'Control de efluentes.',
+        position: LatLng(13.1555, -85.9065),
+        icon: Icons.water_drop_outlined,
+      ),
+      MapPoint(
+        route: 'Ruta 2 - Hacienda Monteverde',
+        type: 'Paso 2',
+        title: 'Patios de compostaje agroforestales',
+        description: 'Produccion de abono.',
+        position: LatLng(13.1635, -85.8950),
+        icon: Icons.compost_outlined,
+      ),
+      MapPoint(
+        route: 'Ruta 2 - Hacienda Monteverde',
+        type: 'Paso 3',
+        title: 'Almacen comunitario',
+        description: 'Certificacion de impacto cero.',
+        position: LatLng(13.1710, -85.8865),
+        icon: Icons.inventory_2_outlined,
+      ),
+      MapPoint(
+        route: 'Ruta 2 - Hacienda Monteverde',
+        type: 'Destino final',
+        title: 'Productores locales de Matagalpa y Jinotega',
+        description:
+            'Entrega de abono a productores locales de Matagalpa y Jinotega.',
+        position: LatLng(13.2250, -85.8350),
+        icon: Icons.agriculture_outlined,
+      ),
+    ],
   ),
-  MapPoint(
-    type: 'Monitoreo',
-    title: 'Punto de riesgo hidrico',
-    description:
-        'La plataforma alerta cuando la carga organica y la acidez pueden amenazar quebradas o suelos.',
-    position: LatLng(13.0011, -85.8744),
-    icon: Icons.science_outlined,
-  ),
-  MapPoint(
-    type: 'Cierre ambiental',
-    title: 'Parcela regenerativa',
-    description:
-        'La biomasa se confirma como abono organico, cerrando el ciclo y generando evidencia de impacto cero.',
-    position: LatLng(12.9517, -85.8389),
-    icon: Icons.eco_outlined,
+  BiomassRoute(
+    name: 'Ruta 3 - Cooperativa San Ramon',
+    color: AppColors.clay,
+    points: [
+      MapPoint(
+        route: 'Ruta 3 - Cooperativa San Ramon',
+        type: 'Inicio',
+        title: 'Beneficio humedo',
+        description: 'Procesamiento de cafe.',
+        position: LatLng(13.0790, -85.8460),
+        icon: Icons.factory_outlined,
+      ),
+      MapPoint(
+        route: 'Ruta 3 - Cooperativa San Ramon',
+        type: 'Paso 1',
+        title: 'Presa y viveros comunitarios',
+        description: 'Manejo de aguas mieles y conservacion.',
+        position: LatLng(13.0910, -85.8420),
+        icon: Icons.water_drop_outlined,
+      ),
+      MapPoint(
+        route: 'Ruta 3 - Cooperativa San Ramon',
+        type: 'Paso 2',
+        title: 'Patios de compostaje en Monte Grande',
+        description: 'Transformacion de biomasa.',
+        position: LatLng(13.1110, -85.8240),
+        icon: Icons.compost_outlined,
+      ),
+      MapPoint(
+        route: 'Ruta 3 - Cooperativa San Ramon',
+        type: 'Paso 3',
+        title: 'Almacen de abono organico',
+        description: 'Distribucion interna.',
+        position: LatLng(13.0980, -85.8100),
+        icon: Icons.inventory_2_outlined,
+      ),
+      MapPoint(
+        route: 'Ruta 3 - Cooperativa San Ramon',
+        type: 'Destino final',
+        title: 'Parcelas de socios en La Reyna y Monte Grande',
+        description:
+            'Reintegracion de abono en parcelas de socios de La Reyna y Monte Grande.',
+        position: LatLng(13.1290, -85.7930),
+        icon: Icons.agriculture_outlined,
+      ),
+    ],
   ),
 ];
+
+final mapPoints = [for (final route in biomassRoutes) ...route.points];
+
+Color _routeColor(String route) {
+  for (final biomassRoute in biomassRoutes) {
+    if (biomassRoute.name == route) return biomassRoute.color;
+  }
+  return AppColors.forest;
+}
+
+String _shortRouteName(String route) {
+  if (route.contains('Selva')) return 'SELVA NEGRA';
+  if (route.contains('Monteverde')) return 'MONTEVERDE';
+  if (route.contains('San Ramon')) return 'SAN RAMON';
+  return route.toUpperCase();
+}

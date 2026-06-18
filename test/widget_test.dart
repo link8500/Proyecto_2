@@ -9,13 +9,9 @@ void main() {
     await tester.pumpWidget(const CafePuroApp());
 
     expect(find.text('Sistema Biocentrico'), findsWidgets);
-    expect(
-      find.text(
-        'Trazabilidad circular para que el cafe le rinda cuentas a la vida.',
-      ),
-      findsOneWidget,
-    );
-    expect(find.text('Ver flujo circular'), findsOneWidget);
+    expect(find.text('Certificamos el camino de cada grano'), findsOneWidget);
+    expect(find.text('Iniciar sesion'), findsOneWidget);
+    expect(find.text('Publicar cosecha'), findsOneWidget);
   });
 
   testWidgets('shows map and contact sections', (WidgetTester tester) async {
